@@ -1,9 +1,10 @@
-import { createUserSchema } from "@/src/db/vaildate-schema";
+import { updateUserSchema } from "@/src/db/vaildate-schema";
 import { NextRequest, NextResponse } from "next/server";
+
 
 export function GET(request: NextRequest) {
     const query = request.nextUrl.searchParams;
-    const name = query.get('name');
+    // const name = query.get('name');
     const email = query.get('email');
     const id = query.get("id");
 
@@ -18,8 +19,8 @@ export function GET(request: NextRequest) {
     //     })
     // }
 
-    const result = createUserSchema.safeParse({
-            name, email,id
+    const result = updateUserSchema.safeParse({
+            email,id
     });
 
     if(result.success){
@@ -29,4 +30,6 @@ export function GET(request: NextRequest) {
        return NextResponse.json({error: result.error.message})
     }
 
+    
 }
+
